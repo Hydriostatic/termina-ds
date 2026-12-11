@@ -129,7 +129,9 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease
+        run: |
+          if [ ! -f app/release-keystore.jks ]; then unset ANDROID_KEYSTORE_PATH; fi
+          ./gradlew :app:assembleRelease
 
       - uses: actions/upload-artifact@v7
         with:
